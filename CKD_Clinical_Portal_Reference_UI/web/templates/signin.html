@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign In | CKD Prediction</title><link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}"></head>
+<body><main class="auth-card">
+  <div class="auth-brand"><div class="auth-logo">⌖</div><h1>Chronic Kidney Disease Prediction</h1><p>Clinical Decision Support Portal · Authorized Medical Staff Access</p></div>
+  <nav class="auth-tabs"><a class="active" href="{{ url_for('signin') }}">Sign In</a><a href="{{ url_for('signup') }}">Register Account</a></nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+  <form class="auth-form" method="post" action="{{ url_for('signin') }}">
+    <label for="email">Email Address or Staff ID</label><input id="email" name="email" type="email" placeholder="doctor@hospital.org" autocomplete="email" required>
+    <label for="password">Password</label><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+    <button type="submit">Sign In to Clinical System</button>
+  </form>
+  <p class="auth-switch">New user? <a href="{{ url_for('signup') }}">Create an account</a></p>
+  <p class="auth-note">Secure Clinical Access · Research prototype · Not a medical diagnosis</p>
+</main></body></html>
